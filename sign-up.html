@@ -14,12 +14,12 @@
 <body>
 
   <!-- NAVBAR -->
-  <nav class="navbar">
-    <div class="logo">Art Club🖌</div>
+  <nav class="navbar" aria-label="Main navigation">
+    <a class="logo" href="index.html" aria-label="Art Club home">Art Club <span aria-hidden="true">🖌</span></a>
     <ul class="nav-links">
       <li><a href="index.html">Home</a></li>
       <li><a href="gallery.html">Gallery</a></li>
-      <li><a class="active" href="sign-up.html">Sign Up</a></li>
+      <li><a class="nav-sign-up active" href="sign-up.html" aria-current="page">Sign Up</a></li>
     </ul>
   </nav>
 
@@ -39,27 +39,27 @@
       <h2>Sign Up & Start Creating</h2>
 
       <div class="form-group">
-        <input type="text" required>
+        <input id="name" type="text" required placeholder=" ">
         <label>Full Name</label>
       </div>
 
       <div class="form-group">
-        <input type="email" required>
+        <input id="email" type="email" required placeholder=" ">
         <label>Email Address</label>
       </div>
 
       <div class="form-group">
-        <input type="tel" required>
+        <input id="phone" type="tel" required placeholder=" ">
         <label>Phone Number</label>
       </div>
 
       <div class="form-group">
-        <input type="password" required>
+        <input id="password" type="password" required placeholder=" ">
         <label>Create a Password</label>
       </div>
 
       <div class="form-group">
-        <select required>
+        <select id="favorite-art" required>
           <option value="" disabled selected>Select Your Favorite Art Style</option>
           <option>Painting</option>
           <option>Sculpture</option>

@@ -5,6 +5,10 @@ let heroImages = document.querySelectorAll('.hero-images img');
 let currentHero = 0;
 let heroInterval = null;
 
+document.querySelectorAll('.gallery-item img, .card img').forEach(img => {
+    img.loading = 'lazy';
+});
+
 function showHeroImage(index) {
     heroImages.forEach(img => img.classList.remove('active'));
     heroImages[index].classList.add('active');
@@ -18,6 +22,7 @@ function nextHeroImage() {
 
 // Start automatic sliding
 function startHeroSlider() {
+    clearInterval(heroInterval);
     heroInterval = setInterval(nextHeroImage, 4000);
 }
 
@@ -53,6 +58,7 @@ function nextSlide() {
 }
 
 function startGallerySlider() {
+    clearInterval(galleryInterval);
     galleryInterval = setInterval(nextSlide, 5000); // 5 seconds per slide
 }
 
@@ -98,8 +104,8 @@ if (form) {
     const favoriteArtSelect = form.querySelector('#favorite-art');
 
     let errorMessage = document.createElement('div');
-    errorMessage.style.color = 'red';
-    errorMessage.style.marginBottom = '15px';
+    errorMessage.className = 'form-error';
+    errorMessage.setAttribute('role', 'alert');
     form.prepend(errorMessage);
 
     form.addEventListener('submit', function (event) {

@@ -7,6 +7,14 @@ RESET & BASE
   box-sizing: border-box;
 }
 
+:root {
+  --art-cream: #fff8f0;
+  --art-gold: #b18f14;
+  --art-brown: #281c04;
+  --art-muted-brown: #877032;
+  --art-shadow: 0 12px 28px rgba(58, 42, 21, 0.12);
+}
+
 body {
   font-family: 'Poppins', sans-serif;
   background-color: #fefefe;
@@ -14,16 +22,25 @@ body {
   line-height: 1.7;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
+:focus-visible {
+  outline: 3px solid #6f8f5b;
+  outline-offset: 3px;
+}
+
 /* -----------------------------
 NAVBAR
 ----------------------------- */
 .navbar {
- font-family: 'Playfair Display', serif;
- font-size: large;
+  font-family: 'Playfair Display', serif;
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
-  padding: 35px 40px;
+  align-items: center;
+  min-height: 86px;
+  padding: 18px 40px;
   background: #a3906f;
   position: sticky;
   top: 0;
@@ -31,56 +48,88 @@ NAVBAR
 }
 
 .logo {
-  font-size: 1.9rem;
+  font-size: 1.8rem;
   font-weight: 700;
-  color:  #281c04;
+  color: #281c04;
   letter-spacing: 1px;
+  text-decoration: none;
+  white-space: nowrap;
 }
 
 .nav-links {
   list-style: none;
   display: flex;
-  gap: 25px;
+  align-items: center;
+  gap: 10px;
 }
 
 .nav-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 12px;
   text-decoration: none;
   color: #281c04;
-  font-weight: 500;
-  transition: color 0.3s;
+  font-size: 1.05rem;
+  font-weight: 600;
+  border-radius: 8px;
+  transition: background-color 0.2s, color 0.2s;
 }
 
-.nav-links a:hover,
-.nav-links a.active {
-  color: #b18f14;
+.nav-links a:hover {
+  background: rgba(40, 28, 4, 0.09);
 }
 
-.logo-block {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.logo-info {
-  display: flex;
-  gap: 16px;
-  font-size: 13px;
+.nav-links a.active:not(.nav-sign-up) {
   color: #281c04;
-  opacity: 0.9;
-  border-top: 1px solid rgb(33, 19, 2);
-  padding-top: 6px;
+  box-shadow: inset 0 -3px 0 #281c04;
 }
 
-.logo-info span {
-  display: flex;
-  align-items: center;
-  gap: 6px;
+.nav-links .nav-sign-up {
+  background: #281c04;
+  color: #fff8f0;
+  padding-inline: 18px;
+}
+
+.nav-links .nav-sign-up:hover,
+.nav-links .nav-sign-up.active {
+  background: #3b2a08;
+  color: #fff;
 }
 
 @media (max-width: 900px) {
-  .logo-info {
+  .navbar {
+    padding-inline: 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    min-height: 112px;
     flex-direction: column;
-    gap: 4px;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 16px;
+  }
+
+  .logo {
+    font-size: 1.55rem;
+  }
+
+  .nav-links {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .nav-links a {
+    min-height: 40px;
+    padding: 6px 9px;
+    font-size: 0.95rem;
+  }
+
+  .nav-links .nav-sign-up {
+    padding-inline: 12px;
   }
 }
 
@@ -93,7 +142,7 @@ HERO SECTION
   align-items: center;
   justify-content: space-between;
   gap: 40px;
-  padding: 90px 50px;
+  padding: 70px clamp(24px, 5vw, 70px);
 
   background-image: url("images/Background1.jpeg");
   background-repeat: no-repeat;
@@ -101,20 +150,24 @@ HERO SECTION
   background-size: contain; /* ✅ NO ZOOM / NO CROP */
   background-color: #fdf2e3;
 
-  min-height: 90vh;
+  min-height: min(780px, 82vh);
 }
 
 .hero-text {
-  background: rgba(80, 55, 35, 0.65);
-  padding: 60px;
-  border-radius: 30px;
+  background: rgba(80, 55, 35, 0.78);
+  padding: clamp(36px, 5vw, 60px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 24px;
   max-width: 650px;
   color: #fff;
+  box-shadow: 0 20px 45px rgba(58, 42, 21, 0.22);
+  backdrop-filter: blur(8px);
 }
 
 .hero-text h1 {
   font-family: 'Playfair Display', serif;
-  font-size: 2.8rem;
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  line-height: 1.05;
   margin-bottom: 20px;
 }
 
@@ -126,18 +179,20 @@ HERO SECTION
 .btn-hero {
   display: inline-block;
   padding: 14px 42px;
-  background: #b18f14;
-  color: #3a2a15;
+  background: #fff8f0;
+  color: #281c04;
   font-weight: 600;
   border-radius: 30px;
   text-decoration: none;
   font-size: 1.1rem;
-  transition: all 0.3s ease;
+  box-shadow: 0 8px 18px rgba(58, 42, 21, 0.18);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
 .btn-hero:hover {
-  background: #877032;
-  color: #fff;
+  background: #fff;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px rgba(58, 42, 21, 0.24);
 }
 
 /* HERO IMAGES */
@@ -195,22 +250,23 @@ ABOUT SECTION
 
 .card {
   background: #fff;
-  border-radius: 18px;
+  border: 1px solid rgba(135, 112, 50, 0.09);
+  border-radius: 20px;
   padding: 22px;
   width: 260px;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.12);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: var(--art-shadow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 15px 30px rgba(0,0,0,0.18);
+  transform: translateY(-7px);
+  box-shadow: 0 18px 38px rgba(58, 42, 21, 0.18);
 }
 
 .card img {
   width: 100%;
-  height: auto;
-  object-fit: contain;
+  height: 180px;
+  object-fit: cover;
   border-radius: 12px;
   margin-bottom: 15px;
 }
@@ -234,15 +290,23 @@ RESPONSIVE
 @media (max-width: 900px) {
   .hero {
     flex-direction: column;
-    padding: 60px 30px;
+    min-height: auto;
+    padding: 45px 24px;
   }
 
   .hero-text {
-    padding: 40px;
+    width: 100%;
+    max-width: 620px;
+    padding: 32px 24px;
   }
 
   .hero-text h1 {
-    font-size: 2.6rem;
+    font-size: clamp(2.2rem, 10vw, 3rem);
+  }
+
+  .hero-images {
+    width: min(260px, 75vw);
+    height: 360px;
   }
 }
 /* -----------------------------
@@ -287,25 +351,31 @@ GALLERY PAGE
   justify-items: center;
 }
 
-.gallery-item img {
-    background: #3a2a15;
-    width: 100%;
-    height: 200px; /* fixed height for uniform cards */
-    object-fit: cover; /* fills the cubicle nicely without stretching */
-    border-radius: 12px;
-    margin-bottom: 10px;
-}
-
-.gallery-item:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 15px 30px rgba(0,0,0,0.18);
+.gallery-item {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #3a2a15;
+  box-shadow: 0 8px 20px rgba(58, 42, 21, 0.12);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .gallery-item img {
   width: 100%;
   height: 250px;
-  object-fit: contain; /* ✅ no crop */
-  border-radius: 12px;
+  display: block;
+  object-fit: cover;
+  border-radius: 14px;
+  transition: transform 0.35s ease;
+}
+
+.gallery-item:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 32px rgba(58, 42, 21, 0.2);
+}
+
+.gallery-item:hover img {
+  transform: scale(1.035);
 }
 
 .category-desc {
@@ -337,13 +407,13 @@ GALLERY PAGE
 
 .category-box {
   margin: 60px auto;
-  padding: 50px 45px;
+  padding: 44px clamp(20px, 4vw, 45px);
 
   max-width: 1200px;
 
    border: 1px solid rgba(120, 80, 40, 0.25);
   background: rgba(255, 248, 230, 0.85); /* soft parchment */
-  border-radius: 50px;
+  border-radius: 28px;
 
   box-shadow:
     0 12px 35px rgba(0,0,0,0.18),
@@ -368,6 +438,7 @@ Signup Section
   display: flex;
   justify-content: center;
   align-items: center;
+  position: relative;
   min-height: 100vh;
   padding: 50px 20px;
   background: #ffffff; /* main white background */
@@ -432,14 +503,21 @@ Signup Section
 .form-group input,
 .form-group select {
   width: 100%;
-  padding: 14px 14px 14px 14px;
+  padding: 15px 14px;
   border-radius: 12px;
   border: 1px solid #b18f14;
-  background: transparent;
+  background: rgba(255, 255, 255, 0.28);
   font-size: 1rem;
   color: #3a2a15;
   outline: none;
   transition: all 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #6f8f5b;
+  background: rgba(255, 255, 255, 0.48);
+  box-shadow: 0 0 0 4px rgba(111, 143, 91, 0.14);
 }
 
 .form-group label {
@@ -487,6 +565,17 @@ Signup Section
   box-shadow: 0 10px 20px rgba(0,0,0,0.25);
 }
 
+.form-error {
+  margin-bottom: 15px;
+  padding: 10px 12px;
+  border: 1px solid rgba(139, 45, 45, 0.25);
+  border-radius: 10px;
+  background: rgba(139, 45, 45, 0.08);
+  color: #7a2424;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
 /* NOTE */
 .form-note {
   text-align: center;
@@ -503,5 +592,13 @@ Signup Section
 
   .form-container {
     width: 100%;
+  }
+
+  .gallery {
+    padding: 55px 16px;
+  }
+
+  .category-box {
+    margin: 35px auto;
   }
 }
